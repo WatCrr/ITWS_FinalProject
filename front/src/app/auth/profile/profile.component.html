@@ -1,0 +1,51 @@
+<section fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="1rem">
+
+    <form fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="1rem" #f="ngForm" (ngSubmit)="onSubmitPersonal()">
+        <mat-form-field>
+            <mat-label>Your name</mat-label> 
+            <input type="text" matInput [(ngModel)]="firstName" name="fname" required #fnameInput="ngModel">
+            <mat-error *ngIf="fnameInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your surname</mat-label> 
+            <input type="text" matInput [(ngModel)]="lastName" name="sname" required #snameInput="ngModel">
+            <mat-error *ngIf="snameInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your adress</mat-label> 
+            <input type="text" matInput [(ngModel)]="address" name="address" required #addressInput="ngModel">
+            <mat-error *ngIf="addressInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your phone number</mat-label> 
+            <input type="text" matInput [(ngModel)]="phone" name="phone" required pattern="^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$" #phoneInput="ngModel">
+            <mat-error *ngIf="phoneInput.hasError('required')">Feild mandatory</mat-error>
+            <mat-error *ngIf="!phoneInput.hasError('required')">Please use the correct phone format.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your email</mat-label> 
+            <input type="email" matInput [(ngModel)]="email" name="email" required pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" #emailInput="ngModel">
+            <mat-error *ngIf="emailInput.hasError('required')">Feild mandatory</mat-error>
+            <mat-error *ngIf="!emailInput.hasError('required')">Please use the correct email format.</mat-error>
+        </mat-form-field>
+
+        <button type="submit" mat-raised-button color="secondary" [disabled]="f.invalid">Submit changes</button>
+
+        <mat-error *ngIf="errorExists">{{errorText}}</mat-error>
+    </form>
+
+    <form fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="1rem" #fp="ngForm" (ngSubmit)="onSubmitPassword()">
+        <mat-form-field>
+            <mat-label>New password</mat-label> 
+            <input type="password" matInput [(ngModel)]="password" name="password" required minlength="8" #passInput="ngModel">
+            <mat-hint align="end">{{ passInput.value?.length }} / 8</mat-hint>
+        </mat-form-field>
+        <button type="submit" mat-raised-button color="primary" [disabled]="fp.invalid">Change Password</button>
+    </form>
+
+    <button mat-stroked-button color="primary" (click)="logout()">Logout</button>
+</section>

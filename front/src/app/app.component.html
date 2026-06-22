@@ -1,0 +1,35 @@
+<mat-toolbar container-background-color="grey">
+    <div fxFlex fxLayoutAlign="left" fxLayoutGap="20px">
+        <div>
+            <a *ngIf="!authService.isLoggedIn()" routerLink="/login">
+                <mat-icon>login</mat-icon>
+                Login
+            </a>
+        </div>
+        <div>
+            
+            <a routerLink="/">
+                <mat-icon>bakery_dining</mat-icon>
+                Catalogue
+            </a>
+        </div>
+        <div>
+            <a *ngIf="authService.isLoggedIn()" routerLink="/cart">
+                <mat-icon>shopping_cart</mat-icon>
+                Your Cart
+            </a>
+        </div>
+        <div>
+            <a *ngIf="authService.isLoggedIn()" routerLink="/orders">
+                <mat-icon>format_list_bulleted</mat-icon>
+                Your Orders
+            </a>
+        </div>
+        <div>
+            <a *ngIf="authService.isLoggedIn()" routerLink="/profile">
+                <mat-icon>account_circle</mat-icon>
+                Your Profile</a>
+        </div>
+    </div>
+</mat-toolbar>
+<router-outlet></router-outlet>

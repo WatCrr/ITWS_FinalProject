@@ -1,0 +1,86 @@
+[
+    {
+    "name": "croissant",
+    "image": "wd_croissant.webp",
+    "category_id": 4,
+    "price": 150.0,
+    "description": "Съешь ещё этих мягких французских булок, да выпей чаю"
+    },
+    {
+        "name": "eclair",
+        "image": "wd_eclair.webp",
+        "category_id": 4,
+        "price": 160.0,
+        "description": "Съешь ещё этих мягких французских булок, да выпей чаю"
+    },
+    {
+        "name": "apple shtrudel",
+        "image": "wd_apple_shtrudel.webp",
+        "category_id": 4,
+        "price": 150.0,
+        "description": "A light yet satisfying dessert that makes a perfect ending to a meal. When serving, the pastry can be garnished with a scoop of sorbet."
+    },
+    {
+        "name": "baguette",
+        "image": "wd_baguette.webp",
+        "category_id": 1,
+        "price": 110.0,
+        "description": "The classic baguette with a crispy golden crust and tender, buttery crumb. Perfect for making everything from hearty everyday sandwiches to refined appetizers and bruschetta."
+    },
+    {
+        "name": "rye bun",
+        "image": "wd_rye_bun.webp",
+        "category_id": 1,
+        "price": 60.0,
+        "description": "Slightly sweet rolls made from sifted rye flour, baked with yeast and sourdough, and enriched with fermented malt. They pair wonderfully with butter, garlic, and fresh herbs."
+    },
+    {
+        "name": "borodinski bread",
+        "image": "wd_borodinski_bread.webp",
+        "category_id": 1,
+        "price": 98.7,
+        "description": "Traditional bread with a slightly moist, subtly sweet and spicy crumb, baked with yeast and enriched with rye malt and molasses."
+    },
+    {
+        "name": "apple pie",
+        "image": "wd_apple_pie.webp",
+        "category_id": 2,
+        "price": 662.0,
+        "description": "A tender, crumbly, and aromatic pie with a juicy apple filling. It delights with a moderately sweet taste and a bright fruity tartness, reminiscent of childhood pastries and perfect for making teatime especially cozy!"
+    },
+    {
+        "name": "fish pie",
+        "image": "wd_fish_pie.webp",
+        "category_id": 2,
+        "price": 666.0,
+        "description": "A traditional homemade pie decorated with a braided crust. It features soft yeast dough and a generous filling of tender perch fillet with juicy spinach and onions."
+    },
+    {
+        "name": "cherry pierog",
+        "image": "wd_cherry_pierog.webp",
+        "category_id": 2,
+        "price": 99.0,
+        "description": "A juicy pierog with a golden-brown crust, generously filled with ripe cherry filling."
+    },
+    {
+        "name": "oat cookie",
+        "image": "wd_oat_cookie.webp",
+        "category_id": 3,
+        "price": 17.0,
+        "description": "Fragrant cookies with a soft, slightly crumbly texture, baked with the addition of raisins."
+    },
+    {
+        "name": "baki qurabiya",
+        "image": "wd_baki_qurabiya.webp",
+        "category_id": 3,
+        "price": 20.0,
+        "description": "Traditional Azerbaijani flower-shaped cookies. The delicate shortcrust pastry melts in your mouth, while the fresh apple jam adds a pleasant tang."
+    },
+    {
+        "name": "gingerbread cookie",
+        "image": "wd_gingerbread_cookie.webp",
+        "category_id": 3,
+        "price": 40.0,
+        "description": "Delicate chocolate cookies made with butter, filled with apple jam. The flavor combines rich cocoa and fruity sweetness with unique notes of aromatic spices - cinnamon and black pepper."
+    }
+]

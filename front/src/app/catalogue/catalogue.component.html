@@ -1,0 +1,49 @@
+<section fxLayout="row" fxLayoutGap="1rem">
+    <form fxLayout="column" fxfxLayoutAlign="center center" fxLayoutGap="1rem" #f="ngForm" (ngSubmit)="onSubmit()">
+        <p>Filters:</p>
+        
+        <mat-form-field>
+            <mat-label>Categories</mat-label>
+            <mat-select multiple matInput [(ngModel)]="categories" name="categories" #categorySelect="ngModel">
+                <mat-option value="pastry">Pastry</mat-option>
+                <mat-option value="bread">Bread</mat-option>
+                <mat-option value="pie">Pie</mat-option>
+                <mat-option value="biscuit">Biscuit</mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+        <div class="slideFilter">
+            <p>Cost</p>
+            <mat-slider discrete min="0" step="0.1" max="750">
+                <input matSliderStartThumb matInput [(ngModel)]="minPrice" name="minCost" #minCostRangeSelect="ngModel">
+                <input matSliderEndThumb matInput [(ngModel)]="maxPrice" name="maxCost" #maxCostRangeSelect="ngModel">
+            </mat-slider>
+        </div>
+
+        <button type="submit" mat-raised-button color="primary">Apply Filters</button>
+
+    </form>
+
+    <div fxLayout="column" fxLayoutGap="1rem">
+        
+            <mat-card appearance="outlined" *ngFor="let product of products">
+
+                <mat-card-header>
+                    <mat-card-title>{{ product.name }}</mat-card-title>
+                    <mat-card-subtitle>Rating: {{ product.rating }} </mat-card-subtitle>
+                </mat-card-header>
+
+                <img mat-card-image [src]="'/' + product.image" alt="Product photo"
+                [routerLink]="['/product', product.product_id]" style="cursor: pointer;">
+
+                <mat-card-content>
+                    <p>{{ product.price }} RSD</p>
+                </mat-card-content>
+
+                <mat-card-actions fxLayoutAlign="end">
+                    <button mat-raised-button color="primary" (click)="onAdd(product.product_id)" [disabled]="!authService.isLoggedIn()">Add to Cart</button>
+                </mat-card-actions>
+
+            </mat-card>
+    </div>
+</section> 

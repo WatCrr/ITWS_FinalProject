@@ -1,0 +1,93 @@
+<section>
+    <mat-tab-group>
+        <mat-tab label="Ongoing Orders">
+            <mat-card *ngFor="let order of orders.filter(isOngoing)" appearance="outlined">
+
+                <mat-card-header>
+                    <mat-card-title>{{ order.name }}</mat-card-title>
+                    <mat-card-subtitle>Amount: {{ order.amount }}</mat-card-subtitle>
+                    <mat-card-subtitle>Price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                    <mat-card-subtitle>Total price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content fxLayout="column" fxLayoutGap="1rem">
+                    <p>date: {{order.date | date:'medium'}}</p>
+                    <p>status: {{order.status}}</p>
+                </mat-card-content>
+
+                <mat-divider [ngStyle]="{'margin-top': '10px'}"></mat-divider>
+
+                <mat-card-actions>
+                    <button mat-raised-button color="primary" (click)="onCancel(order.orderId)"
+                    [ngStyle]="{'margin': '10px'}">Cancel Order</button>
+                    <button mat-raised-button color="primary" (click)="onComplete(order.orderId)"
+                    [ngStyle]="{'margin': '10px'}">Confirm Order Completion</button>
+                </mat-card-actions>
+                
+            </mat-card>
+        </mat-tab>
+        <mat-tab label="Completed Orders">
+            <mat-card *ngFor="let order of orders.filter(isCompleted)" appearance="outlined">
+
+                <mat-card-header>
+                    <mat-card-title>{{ order.name }}</mat-card-title>
+                    <mat-card-subtitle>Amount: {{ order.amount }}</mat-card-subtitle>
+                    <mat-card-subtitle>Price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                    <mat-card-subtitle>Total price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content fxLayout="column" fxLayoutGap="1rem">
+                    <p>date: {{order.date | date:'medium'}}</p>
+                    <p>status: {{order.status}}</p>
+                </mat-card-content>
+
+                <mat-divider></mat-divider>
+
+                <mat-card-actions>
+
+                <div fxLayout="column">
+                        <p *ngIf="order.rating >= 0">Your rating: {{order.rating}}/10</p>
+
+                        <div fxLayout="row">
+                            <mat-slider min="1" max="10" step="1">
+                                <input matSliderThumb name="rating" ngModel #ratingInput="ngModel">
+                            </mat-slider>
+                            <p> {{ ratingInput.value }} / 10</p>
+                        </div>
+
+                        <mat-form-field>
+                            <textarea matInput ngModel name="review" [(ngModel)]="order.review" #reviewInput="ngModel"></textarea>
+                        </mat-form-field>
+
+                        <button mat-raised-button color="primary" (click)="onComment(order.orderId, ratingInput.value, reviewInput.value)">Update review</button>
+                    </div>
+                </mat-card-actions>
+                
+            </mat-card>
+        </mat-tab>
+        <mat-tab label="Canceled Orders">
+            <mat-card *ngFor="let order of orders.filter(isCanceled)" appearance="outlined">
+
+                <mat-card-header>
+                    <mat-card-title>{{ order.name }}</mat-card-title>
+                    <mat-card-subtitle>Amount: {{ order.amount }}</mat-card-subtitle>
+                    <mat-card-subtitle>Price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                    <mat-card-subtitle>Total price: {{ order.amount * order.price }} RSD</mat-card-subtitle>
+                </mat-card-header>
+
+                <mat-card-content fxLayout="column" fxLayoutGap="1rem">
+                    <p>date: {{order.date | date:'medium'}}</p>
+                    <p>status: {{order.status}}</p>
+                </mat-card-content>
+
+                <mat-divider></mat-divider>
+
+                <mat-card-actions>
+                    <button *ngIf="order.status == 'canceled'" mat-raised-button color="primary" (click)="onReorder(order.orderId)"> Reorder</button>
+                    <button *ngIf="order.status == 'canceled'" mat-stroked-button color="primary" (click)="onDelete(order.orderId)">Delete Order</button>
+                </mat-card-actions>
+                
+            </mat-card>
+        </mat-tab>
+    </mat-tab-group>
+</section>

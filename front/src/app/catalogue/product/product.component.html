@@ -1,0 +1,36 @@
+
+<div class="product-main">
+    <mat-card *ngIf="product" appearance="outlined">
+
+        <mat-card-header>
+            <mat-card-title>{{ product.name }}</mat-card-title>
+            <mat-card-subtitle *ngIf="product.rating > 0" >Rating: {{ product.rating }} / 10 </mat-card-subtitle>
+        </mat-card-header>
+
+        <img mat-card-image [src]="'/' + product.image" alt="Product photo">
+
+        <mat-card-content fxLayout="column">
+            <p>{{ product.price }} RSD</p>
+            <p>{{ product.description }}</p>
+            <p></p>
+        </mat-card-content>
+
+        <mat-card-actions fxLayoutAlign="end">
+            <button [disabled]="!authService.isLoggedIn()" mat-raised-button color="primary" (click)="onAdd()">Add to Cart</button>
+        </mat-card-actions>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" *ngFor="let review of reviews">
+
+        <mat-card-header>
+            <mat-card-title>{{ review.rating }} / 10</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <p>{{ review.review }}</p>
+        </mat-card-content>
+
+    </mat-card>
+
+</div>

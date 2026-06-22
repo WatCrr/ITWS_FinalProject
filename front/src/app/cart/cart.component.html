@@ -1,0 +1,25 @@
+<section fxLayout="column" fxLayoutGap="1rem" fxLayoutAlign="left">
+    <mat-card *ngFor="let cartItem of cart" appearance="outlined">
+
+        <mat-card-header>
+            <mat-card-title>{{ cartItem.name }}</mat-card-title>
+            <mat-card-subtitle>Price: {{ cartItem.price }} RSD</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <p>Amount: {{ cartItem.amount }}</p>
+            <p>Total: {{ cartItem.amount * cartItem.price }} RSD</p>
+        </mat-card-content>
+
+        <mat-card-actions fxLayoutAlign="end">
+            <button mat-raised-button color="primary" (click)="onRemove(cartItem.productId)">Remove from Cart</button>
+            <button mat-stroked-button color="primary" (click)="onOrder(cart.indexOf(cartItem))">Make an Order</button>
+        </mat-card-actions>
+        
+    </mat-card>
+
+    <mat-divider></mat-divider>
+
+    <p>Total: {{ getTotalPrice() }} RSD</p>
+    <button mat-raised-button color="primary" (click)="onClear()">Clear Cart</button>
+</section>

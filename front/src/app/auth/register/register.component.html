@@ -1,0 +1,54 @@
+<section>
+    <form fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="1rem" #f="ngForm" (ngSubmit)="onSubmit(f)">
+
+        <mat-form-field>
+            <mat-label>Your name</mat-label> 
+            <input type="text" matInput ngModel name="fname" required #fnameInput="ngModel">
+            <mat-error *ngIf="fnameInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your surname</mat-label> 
+            <input type="text" matInput ngModel name="sname" required #snameInput="ngModel">
+            <mat-error *ngIf="snameInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your adress</mat-label> 
+            <input type="text" matInput ngModel name="address" required #addressInput="ngModel">
+            <mat-error *ngIf="addressInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your phone number</mat-label> 
+            <input type="text" matInput ngModel name="phone" required pattern="^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$" #phoneInput="ngModel">
+            <mat-error *ngIf="phoneInput.hasError('required')">Feild mandatory</mat-error>
+            <mat-error *ngIf="!phoneInput.hasError('required')">Please use the correct phone format.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your email</mat-label> 
+            <input type="email" matInput ngModel name="email" required pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" #emailInput="ngModel">
+            <mat-error *ngIf="emailInput.hasError('required')">Feild mandatory</mat-error>
+            <mat-error *ngIf="!emailInput.hasError('required')">Please use the correct email format.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your login</mat-label> 
+            <input type="text" matInput ngModel name="login" required #loginInput="ngModel">
+            <mat-error *ngIf="loginInput.hasError('required')">Feild mandatory</mat-error>
+        </mat-form-field>
+        
+        <mat-form-field hintLabel="Please enter minimum 8 characters.">
+            <mat-label>Your password</mat-label> 
+            <input type="password" matInput ngModel name="password" required minlength="8" #passInput="ngModel">
+            <mat-hint align="end">{{ passInput.value?.length }} / 8</mat-hint>
+        </mat-form-field>
+
+        <mat-error *ngIf="errorExists">{{errorText}}</mat-error>
+
+        <button type="submit" mat-raised-button color="primary" [disabled]="f.invalid">Register</button>
+        <a routerLink="/login">Go back to login.</a>
+
+    </form>
+</section>

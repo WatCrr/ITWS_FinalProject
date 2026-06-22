@@ -1,0 +1,13 @@
+section {
+    padding: 30px;
+}
+
+ a {
+    text-decoration: none;
+ }
+
+form {
+    border: 2px;
+    border-color: rgba(240, 255, 255, 0.144);
+    border-radius: 10px;
+}

@@ -1,0 +1,16 @@
+form {
+    height: 450px; 
+ }
+ 
+ mat-form-field {
+    width: 400px;
+    padding-bottom: 1rem;
+ }
+
+ a {
+   text-decoration: none;
+}
+
+a:hover {
+   color: #32a4eb;
+}

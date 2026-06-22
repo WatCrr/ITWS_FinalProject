@@ -1,0 +1,20 @@
+<section>
+    <form fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="1rem" #f="ngForm" (ngSubmit)="onSubmit(f)">
+        <mat-form-field>
+            <mat-label>Your login</mat-label> 
+            <input type="login" matInput placeholder="Your login" ngModel name="login" required #loginInput="ngModel">
+            <mat-error *ngIf="loginInput.hasError('required')">Feild should not be empty</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Your password</mat-label> 
+            <input type="password" matInput placeholder="Your password" ngModel name="password" required #passInput="ngModel">
+            <mat-error *ngIf="passInput.hasError('required')">Feild should not be empty</mat-error>
+        </mat-form-field>
+
+        <button type="submit" mat-raised-button color="primary" [disabled]="f.invalid">Sign In</button>
+
+        <mat-label *ngIf="errorExists">{{errorText}}</mat-label>
+        <a routerLink="/signup">I do not have an account.</a>
+    </form>
+</section>
